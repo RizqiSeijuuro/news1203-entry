@@ -231,6 +231,8 @@ def draw_line_checked(canvas, x, y, text, scale, color, max_width, bold=False):
 # ---------------------------------------------------------------------------
 
 def _chunk(tag, data):
+    # PNG chunk framing: 4-byte big-endian length, 4-byte type tag, the
+    # payload itself, then a CRC32 over (tag + data) — per the PNG spec.
     return (
         struct.pack('>I', len(data))
         + tag
